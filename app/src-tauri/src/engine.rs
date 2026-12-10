@@ -9,13 +9,13 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 /// Seconds of inactivity after which screen time stops counting.
-const AWAY_SECS: u64 = 600;
+const AWAY_SECS: u64 = 60;
 /// How long we will politely wait for typing to stop before a break.
-const MAX_TYPING_WAIT: u32 = 30;
+const MAX_TYPING_WAIT: u32 = 0;
 /// Seconds the Skip button stays disabled in "balanced" difficulty.
-pub const BALANCED_SKIP_DELAY: u64 = 5;
+pub const BALANCED_SKIP_DELAY: u64 = 0;
 /// Fraction of a break after which "End break" replaces Skip.
-const END_EARLY_FRACTION: f64 = 0.7;
+const END_EARLY_FRACTION: f64 = 0;
 
 #[derive(Debug, Clone)]
 pub enum Effect {
@@ -551,10 +551,11 @@ impl Core {
             self.hide_prebreak(&mut fx);
             return fx;
         }
-        self.e.away = idle >= AWAY_SECS;
-        if self.e.away {
-            return fx;
-        }
+        // self.e.away = idle >= AWAY_SECS;
+        // if self.e.away {
+        //    return fx;
+        // }
+        self.e.away = false;
         self.e.natural_counted = false;
 
         // Active screen time.
