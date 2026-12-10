@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 /// Seconds of inactivity after which screen time stops counting.
-const AWAY_SECS: u64 = 60;
+const AWAY_SECS: u64 = 600;
 /// How long we will politely wait for typing to stop before a break.
 const MAX_TYPING_WAIT: u32 = 30;
 /// Seconds the Skip button stays disabled in "balanced" difficulty.
