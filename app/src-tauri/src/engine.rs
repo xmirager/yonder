@@ -15,7 +15,7 @@ const MAX_TYPING_WAIT: u32 = 0;
 /// Seconds the Skip button stays disabled in "balanced" difficulty.
 pub const BALANCED_SKIP_DELAY: u64 = 0;
 /// Fraction of a break after which "End break" replaces Skip.
-const END_EARLY_FRACTION: f64 = 0;
+const END_EARLY_FRACTION: f64 = 0.0;
 
 #[derive(Debug, Clone)]
 pub enum Effect {
