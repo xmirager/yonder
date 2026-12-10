@@ -536,21 +536,21 @@ impl Core {
             }
         }
 
-        // Idle handling: away for long enough counts as a natural break.
-        let reset_after = self.settings.idle_reset_mins.max(1) as u64 * 60;
-        if idle >= reset_after {
-            if !self.e.natural_counted && self.e.work_secs > 0 {
-                self.e.natural_counted = true;
-                self.stats.today().natural_breaks += 1;
-                fx.push(Effect::SaveStats);
-            }
-            self.e.work_secs = 0;
-            self.e.snooze_secs = 0;
-            self.reset_hold();
-            self.e.away = true;
-            self.hide_prebreak(&mut fx);
-            return fx;
-        }
+        // // Idle handling: away for long enough counts as a natural break.
+        // let reset_after = self.settings.idle_reset_mins.max(1) as u64 * 60;
+        // if idle >= reset_after {
+        //     if !self.e.natural_counted && self.e.work_secs > 0 {
+        //         self.e.natural_counted = true;
+        //         self.stats.today().natural_breaks += 1;
+        //         fx.push(Effect::SaveStats);
+        //     }
+        //     self.e.work_secs = 0;
+        //     self.e.snooze_secs = 0;
+        //     self.reset_hold();
+        //     self.e.away = true;
+        //     self.hide_prebreak(&mut fx);
+        //     return fx;
+        // }
         self.e.away = false;
         self.e.natural_counted = false;
 
