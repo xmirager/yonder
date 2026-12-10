@@ -166,7 +166,7 @@
         <div class="row"><label>Lock my computer when a break starts</label><input type="checkbox" class="switch" data-bind="lock_on_break" /></div>
         <div class="row"><label>Pause music and video during breaks<small id="pauseMediaNote">Resumes afterwards, only what Yonder paused.</small></label><input type="checkbox" class="switch" data-bind="pause_media" /></div>
         <div class="row"><label>Treat time away as a break after<small>Stepping away from the computer resets the timer.</small></label>
-          <span class="stepper"><select data-bind="idle_reset_mins" data-type="number"><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></span></div>
+          <span class="stepper"><select data-bind="idle_reset_mins" data-type="number"><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></span></div>
       </div>
     </section>
 
@@ -177,7 +177,7 @@
         <div class="row" data-show="long_enabled"><label>Every</label><span class="stepper"><select data-bind="long_every" data-type="number" data-custom>
           <option value="2">2nd break</option><option value="3">3rd break</option><option value="4">4th break</option><option value="5">5th break</option><option value="6">6th break</option></select></span></div>
         <div class="row" data-show="long_enabled"><label>Long break lasts</label><span class="stepper"><select data-bind="long_mins" data-type="number" data-custom>
-          <option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></span></div>
+          <option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></option><option value="30">30 minutes</option></option><option value="60">60 minutes</option></select></span></div>
       </div>
       <p class="foot">Long breaks are a good moment to stand up, stretch and refill your water.</p>
     </section>
