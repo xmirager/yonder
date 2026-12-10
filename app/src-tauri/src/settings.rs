@@ -347,7 +347,7 @@ impl Default for Settings {
             sound: "chime".into(),
             volume: 0.6,
             haptics: false,
-            idle_reset_mins: 5,
+            idle_reset_mins: 60,
             smart: SmartPause::default(),
             office_hours: OfficeHours::default(),
             planned: vec![],
