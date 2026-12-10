@@ -551,10 +551,6 @@ impl Core {
             self.hide_prebreak(&mut fx);
             return fx;
         }
-        // self.e.away = idle >= AWAY_SECS;
-        // if self.e.away {
-        //    return fx;
-        // }
         self.e.away = false;
         self.e.natural_counted = false;
 
