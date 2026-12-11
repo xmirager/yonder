@@ -47,7 +47,7 @@ function setTime(secs) {
 }
 
 function tickClock() {
-  $("clock").innerHTML = icon("schedule", 14) + new Date().toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
+  $("clock").innerHTML = new Date().toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
 }
 
 // ------------------------------------------------------------------ setup
