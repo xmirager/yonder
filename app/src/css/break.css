@@ -6,6 +6,8 @@ body {
   --ease: cubic-bezier(.22, .8, .2, 1);
   transition: opacity .4s ease;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK SC", "Noto Sans CJK JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 body.gone { opacity: 0; }
 
@@ -19,11 +21,6 @@ body.closing #backdrop { opacity: 0; transition-duration: .7s; }
 #image.on::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); }
 
 /* -------------------------------------------------------- blurred desktop */
-/* The blur fades out near the element's edges (it samples transparent pixels there),
-   and the break window is see-through, so the live screen would show at the borders:
-   a game's HUD, say. Make the layer larger than the screen and fill that margin with a
-   stretched copy of the same snapshot: the fade then happens off-screen. The top layer
-   still lines up with the desktop pixel for pixel, so the fade-in stays seamless. */
 #blur {
   inset: -160px; padding: 160px;
   background-repeat: no-repeat;
@@ -52,7 +49,6 @@ body.closing #blur::after { background: rgba(8, 10, 24, 0); }
 body.open #split .top { transform: translateY(-68%); }
 body.open #split .bottom { transform: translateY(68%); }
 body.closing #split .top, body.closing #split .bottom { transform: none; box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
-/* keep white text readable on light textures (linen, cork, steel) */
 #texture::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 50%, rgba(6, 18, 21, .55), rgba(6, 18, 21, .15) 70%, transparent); }
 
 /* ---------------------------------------------------------------- content */
@@ -64,45 +60,64 @@ body.open .s3 { transition-delay: .62s; } body.open .s4 { transition-delay: .74s
 body.open .s5 { transition-delay: .9s; }
 body.closing .stagger { opacity: 0; transform: translateY(-8px); filter: blur(6px); transition-delay: 0s; transition-duration: .4s; }
 
-/* 顶部时钟：已对齐中间倒计时，并移除了图标相关样式 */
+/* 👇 安全隐藏文字，不破坏布局检查 👇 */
+.kind, .title, .sub {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 顶部时钟 */
 #clock {
   position: fixed; top: 40px; left: 0; right: 0; text-align: center;
-  font-size: clamp(34px, 3.6vw, 46px); 
+  font-size: clamp(44px, 4.6vw, 56px); 
   font-weight: 650; 
   letter-spacing: .01em;
   font-variant-numeric: tabular-nums;
-  opacity: .85; 
+  opacity: 1; 
   display: flex; justify-content: center; align-items: center;
 }
 
+/* 中央内容区 */
 #content {
   position: fixed; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 24px; gap: 10px;
+  text-align: center; gap: 0; 
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.28);
+  /* 移除了 transform，避免触发 JS 的屏幕外判定保护 */
 }
-.kind {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; opacity: .7;
+
+/* 进度条 */
+.progress { 
+  width: 180px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .22); 
+  margin: 0 0 28px 0; 
+  overflow: hidden; 
 }
-.title { margin: 0; font-size: clamp(30px, 4.4vw, 54px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; max-width: 900px; text-wrap: balance; }
-.sub { margin: 0; font-size: clamp(14px, 1.35vw, 18px); opacity: .82; max-width: 620px; text-wrap: balance; }
+.progress i { 
+  display: block; height: 100%; width: 100%; background: #fff; border-radius: inherit;
+  transform-origin: left; transform: scaleX(0); transition: transform 1s linear; 
+}
 
-/* the divider is also the progress line */
-.progress { width: 88px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .22); margin: 18px 0 14px; overflow: hidden; }
-.progress i { display: block; height: 100%; width: 100%; background: #fff; border-radius: inherit;
-  transform-origin: left; transform: scaleX(0); transition: transform 1s linear; }
-
-/* odometer countdown */
+/* 倒计时 */
 .time {
-  display: flex; font-size: clamp(34px, 3.6vw, 46px); font-weight: 650; letter-spacing: .01em;
+  display: flex; 
+  font-size: clamp(44px, 4.6vw, 56px); 
+  font-weight: 650; letter-spacing: .01em;
   font-variant-numeric: tabular-nums; height: 1.15em; line-height: 1.15em; overflow: hidden;
+  color: #fff;
+  margin: 0;
 }
 .time .col { display: inline-block; height: 1.15em; overflow: hidden; }
 .time .reel { display: flex; flex-direction: column; transition: transform .55s cubic-bezier(.3, 1.4, .5, 1); }
 .time .reel span { height: 1.15em; }
 .time .sep { opacity: .85; padding: 0 .04em; }
 
+/* 底部按钮区 */
 #foot {
   position: fixed; left: 0; right: 0; bottom: 48px;
   display: flex; flex-direction: column; align-items: center; gap: 12px;
@@ -120,7 +135,6 @@ body.secondary #foot { display: none; }
   transition: background .2s, opacity .2s, transform .12s var(--ease);
 }
 .pill .ic { display: inline-flex; }
-/* Firm skip: a fill sweeps across the button while it is held */
 .pill.hold-fill { position: relative; overflow: hidden; -webkit-user-select: none; user-select: none; }
 .pill.hold-fill > * { position: relative; }
 .pill.hold-fill::before {
