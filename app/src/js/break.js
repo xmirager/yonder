@@ -15,6 +15,27 @@ let ready = false; // render only once the language is loaded
 const HOLD_MS = 2000; // Firm mode: how long Skip must be held
 let firm = false;
 
+// ------------------------------------------------------------------- break music
+// The break already opens with the sound picked in Settings (see init). It now closes
+// with music too: the same sound, so the two ends of the break rhyme.
+// END_MUSIC = null      → reuse the opening sound (default)
+// END_MUSIC = "soft"    → the old short cue instead of the music
+// END_MUSIC = "none"    → keep the end silent
+// A factor of 1 plays the sound exactly at the volume chosen in Settings; lower it only
+// if the clip is mastered loud and startles you.
+const END_MUSIC = null;
+const START_MUSIC_VOLUME = 1;
+const END_MUSIC_VOLUME = 1;
+
+const musicVolume = (factor) => Math.max(0, Math.min(1, (settings?.volume ?? 0.6) * factor));
+
+function playClosingMusic() {
+  if (!primary || !settings?.sound_enabled) return;
+  const sound = END_MUSIC ?? (settings.sound && settings.sound !== "none" ? settings.sound : "soft");
+  if (!sound || sound === "none") return;
+  try { playSound(sound, musicVolume(END_MUSIC_VOLUME)); } catch (err) { console.warn("closing music failed", err); }
+}
+
 const SUBTITLES = {
   short: "Rest your eyes on something far away until the countdown ends.",
   long: "Stand up, stretch, refill your water. Your work will wait.",
@@ -90,7 +111,7 @@ async function init() {
   if (shot) await new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = shot; });
   document.body.classList.remove("loading");
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("open")));
-  if (primary && settings.sound_enabled) playSound(settings.sound, settings.volume * 0.8);
+  if (primary && settings.sound_enabled) playSound(settings.sound, musicVolume(START_MUSIC_VOLUME));
   if (userCss) cssWatchStart = setTimeout(watchCustomCss, 2500); // once the controls have faded in
 }
 
@@ -258,7 +279,7 @@ function finish(delay) {
   clearInterval(cssWatch);
   document.body.classList.remove("open");
   document.body.classList.add("closing");
-  if (primary && settings?.sound_enabled && delay > 1000) playSound("soft", settings.volume * 0.7);
+  playClosingMusic();
   // After the desktop has sharpened back (blur/split) or the backdrop faded,
   // cross-fade the whole window into the real desktop: no visible jump.
   setTimeout(() => document.body.classList.add("gone"), Math.max(0, delay - 420));
